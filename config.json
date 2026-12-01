@@ -1,0 +1,20 @@
+{
+  "zona": "Europe/Madrid",
+  "franjas": [
+    "13:30",
+    "21:00"
+  ],
+  "token_desde": "",
+  "avisar_renovar_dias": 50,
+  "umbrales": {
+    "caida_seguidores_pct": 3,
+    "caida_seguidores_min": 10,
+    "pico_comentarios": 15,
+    "pico_dm": 5,
+    "minutos_tarde": 30,
+    "minutos_cola_vacia": 90,
+    "minutos_recordar_ok": 45
+  },
+  "ig_user_id": "17841411946415467",
+  "ausencia_sale_sola": true
+}

@@ -1,0 +1,36 @@
+# Publicador, aprobaciones por Telegram y vigía de @estrellados.news. Sin IA: corre en GitHub, gratis, aunque nadie esté conectado.
+name: estrellados
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # cada 10 min (GitHub puede retrasar unos minutos)
+  workflow_dispatch: {}
+  push:
+    paths: ["cola/**", "*.py", "config.json", ".github/workflows/**"]
+concurrency: { group: estrellados, cancel-in-progress: false }
+permissions: { contents: write }
+jobs:
+  vuelta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Prueba sin publicar (al subir código o a mano)
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && !contains(join(github.event.commits.*.message, ' '), '[cola]'))
+        run: python3 diag.py
+      - run: python3 aprobaciones.py
+        if: always()
+      - run: python3 publicar.py
+        if: always()
+      - run: python3 vigia.py
+        if: always()
+      - name: Guardar estado
+        if: always()
+        run: |
+          git config user.name "estrellados-bot"; git config user.email "bot@users.noreply.github.com"
+          git add estado/ && git commit -qm "estado [skip ci]" && git pull -q --rebase && git push -q || true

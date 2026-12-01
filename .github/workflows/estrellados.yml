@@ -21,8 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Prueba sin publicar (al subir código o a mano)
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && !contains(join(github.event.commits.*.message, ' '), '[cola]'))
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && !contains(join(github.event.commits.*.message, ' '), '[cola]') && !contains(join(github.event.commits.*.message, ' '), '[revocar]'))
         run: python3 diag.py
+      - name: Anular la clave actual (solo con [revocar])
+        if: github.event_name == 'push' && contains(join(github.event.commits.*.message, ' '), '[revocar]')
+        run: python3 revocar.py
       - run: python3 aprobaciones.py
         if: always()
       - run: python3 publicar.py

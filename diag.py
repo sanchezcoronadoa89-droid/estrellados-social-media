@@ -40,10 +40,10 @@ def main():
     leer_ok = R["ig_me"]["ok"] if MODO == "ig" else R["fb_cuenta_ig"]["ok"]
     crear_ok = R["contenedor_sin_publicar"]["ok"]
     R["veredicto"] = "listo" if leer_ok and crear_ok else ("lee pero no puede publicar" if leer_ok else "la clave no vale")
+    cuenta = (R["ig_me"].get("r") or R["fb_cuenta_ig"].get("r") or {}).get("username", "?")
     txt = json.dumps(R, ensure_ascii=False)
     if TOK and TOK in txt: R = {"cuando": R["cuando"], "veredicto": R["veredicto"], "nota": "detalle omitido: contenía la clave"}
     guardar("diagnostico.json", R)
-    cuenta = (R["ig_me"].get("r") or R["fb_cuenta_ig"].get("r") or {}).get("username", "?")
     telegram(f"🔧 Prueba del publicador (no se ha publicado nada)\nTelegram: ✅\nCuenta: @{cuenta} · leer {'✅' if leer_ok else '❌'} · preparar publicación {'✅' if crear_ok else '❌'}\nResultado: {R['veredicto']}.")
     print(R.get("veredicto"))
 

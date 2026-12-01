@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Prueba técnica v2 (01/12/26): sin respuestas crudas de Meta en estado/.
 """Prueba sin publicar nada (se lanza al subir código o a mano). Comprueba la clave de Meta en los dos hosts,
 los permisos, que se puede CREAR un contenedor (no se publica; caduca solo en 24 h) y Telegram.
 Escribe estado/diagnostico.json (sin la clave) y manda el resultado por Telegram."""

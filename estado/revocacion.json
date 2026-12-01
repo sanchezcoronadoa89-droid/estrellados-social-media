@@ -1,0 +1,16 @@
+{
+ "cuando": "2026-12-01T21:18+01:00",
+ "revocar": {
+  "ok": true,
+  "r": {
+   "success": true
+  }
+ },
+ "comprobar": {
+  "ok": false,
+  "code": 190,
+  "subcode": 458,
+  "msg": "Error validating access token: The user has not authorized application 4299972760294158."
+ },
+ "anulada": true
+}

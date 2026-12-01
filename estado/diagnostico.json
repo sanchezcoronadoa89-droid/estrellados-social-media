@@ -1,5 +1,5 @@
 {
- "cuando": "2026-12-01T21:06+01:00",
+ "cuando": "2026-12-01T21:40+01:00",
  "tipo_clave": "EAA…",
  "modo": "fb",
  "telegram_chat": true,
@@ -14,46 +14,49 @@
   }
  },
  "fb_me": {
-  "ok": true,
-  "r": {}
+  "ok": false,
+  "error": {
+   "code": 190,
+   "error_subcode": 460,
+   "type": "OAuthException",
+   "message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
+  }
  },
  "fb_permisos": {
-  "ok": true,
-  "concedidos": [
-   "ads_management",
-   "ads_read",
-   "instagram_basic",
-   "instagram_manage_comments",
-   "instagram_content_publish",
-   "instagram_manage_messages",
-   "public_profile"
-  ]
+  "ok": false,
+  "error": {
+   "code": 190,
+   "error_subcode": 460,
+   "type": "OAuthException",
+   "message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
+  }
  },
  "fb_cuenta_ig": {
-  "ok": true,
-  "r": {
-   "id": "17841411946415467",
-   "followers_count": 449,
-   "media_count": 14,
-   "username": "estrellados.news"
+  "ok": false,
+  "error": {
+   "code": 190,
+   "error_subcode": 460,
+   "type": "OAuthException",
+   "message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
   }
  },
  "contenedor_sin_publicar": {
-  "ok": true,
-  "r": {
-   "id": "18200155030398214"
+  "ok": false,
+  "error": {
+   "code": 190,
+   "error_subcode": 460,
+   "type": "OAuthException",
+   "message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
   }
  },
  "comentarios": {
-  "ok": true,
-  "r": {
-   "data": [
-    {
-     "id": "18100222247468069",
-     "comments_count": 0
-    }
-   ]
+  "ok": false,
+  "error": {
+   "code": 190,
+   "error_subcode": 460,
+   "type": "OAuthException",
+   "message": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
   }
  },
- "veredicto": "listo"
+ "veredicto": "la clave no vale"
 }

@@ -52,14 +52,7 @@
      "id": "18100222247468069",
      "comments_count": 0
     }
-   ],
-   "paging": {
-    "cursors": {
-     "before": "QVFIVFlxZAFdxUWJfc3YtNUMzc3AycndCdmYteUdReU94UXhOSmJqN0NQVkEtdGh1bEliaHo1ZA1E4Y2U3VFROelFyQTFjeFJNbFNkcXhxcEE1SmNWbFB3Q0Fn",
-     "after": "QVFIVFlxZAFdxUWJfc3YtNUMzc3AycndCdmYteUdReU94UXhOSmJqN0NQVkEtdGh1bEliaHo1ZA1E4Y2U3VFROelFyQTFjeFJNbFNkcXhxcEE1SmNWbFB3Q0Fn"
-    },
-    "next": "https://graph.facebook.com/v27.0/17841411946415467/media?fields=id%2Ccomments_count&limit=1&access_token=EAA9GzWzr0w4BTCH1iKMyUTqNwlgba11cHDDCns1X4I0ysczzBmL9Jwfx7a1eCHICl2SJr8WSYyTLKKyGuTpuxDUjPTEPnzjGqQZCLXRgn9iTXum07W84CvbtRAeos6VBym2okoLHHy0BAnySIarwwmdEIu2SXqZCIp1TXsSkNnAkuJZCveVvWertHvVTlIiTXsgOdPMZBdYM5aVjjDakAM1nZBRt00BkmdLQ5GG8ISnIM9Gzc2lM7TwZDZD&after=QVFIVFlxZAFdxUWJfc3YtNUMzc3AycndCdmYteUdReU94UXhOSmJqN0NQVkEtdGh1bEliaHo1ZA1E4Y2U3VFROelFyQTFjeFJNbFNkcXhxcEE1SmNWbFB3Q0Fn"
-   }
+   ]
   }
  },
  "veredicto": "listo"

@@ -13,7 +13,9 @@ def llamar(url, metodo="GET", **q):
     d = urllib.parse.urlencode(q)
     try:
         req = urllib.request.Request(url + ("?" + d if metodo == "GET" else ""), data=None if metodo == "GET" else d.encode(), method=metodo)
-        return {"ok": True, "r": json.loads(urllib.request.urlopen(req, timeout=40).read())}
+        r = json.loads(urllib.request.urlopen(req, timeout=40).read())
+        if isinstance(r, dict): r.pop("paging", None)   # los enlaces de paginación llevan la clave: nunca se guardan
+        return {"ok": True, "r": r}
     except urllib.error.HTTPError as e:
         try: err = json.loads(e.read()).get("error", {})
         except Exception: err = {"message": f"HTTP {e.code}"}
@@ -38,10 +40,12 @@ def main():
     leer_ok = R["ig_me"]["ok"] if MODO == "ig" else R["fb_cuenta_ig"]["ok"]
     crear_ok = R["contenedor_sin_publicar"]["ok"]
     R["veredicto"] = "listo" if leer_ok and crear_ok else ("lee pero no puede publicar" if leer_ok else "la clave no vale")
+    txt = json.dumps(R, ensure_ascii=False)
+    if TOK and TOK in txt: R = {"cuando": R["cuando"], "veredicto": R["veredicto"], "nota": "detalle omitido: contenía la clave"}
     guardar("diagnostico.json", R)
     cuenta = (R["ig_me"].get("r") or R["fb_cuenta_ig"].get("r") or {}).get("username", "?")
     telegram(f"🔧 Prueba del publicador (no se ha publicado nada)\nTelegram: ✅\nCuenta: @{cuenta} · leer {'✅' if leer_ok else '❌'} · preparar publicación {'✅' if crear_ok else '❌'}\nResultado: {R['veredicto']}.")
-    print(json.dumps(R, ensure_ascii=False, indent=1))
+    print(R.get("veredicto"))
 
 if __name__ == "__main__":
     main()

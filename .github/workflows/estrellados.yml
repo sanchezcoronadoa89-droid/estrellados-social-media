@@ -1,11 +1,12 @@
 # Publicador, aprobaciones por Telegram y vigía de @estrellados.news. Sin IA: corre en GitHub, gratis, aunque nadie esté conectado.
 name: estrellados
 on:
-  schedule:
-    - cron: "*/10 * * * *"   # cada 10 min (GitHub puede retrasar unos minutos)
+  # PAUSADO el 02/12/26: Meta ha restringido el portfolio empresarial mientras revisa (automatización). Reactivar quitando el # de las dos líneas siguientes.
+  # schedule:
+  #   - cron: "*/10 * * * *"
   workflow_dispatch: {}
-  push:
-    paths: ["cola/**", "*.py", "config.json", ".github/workflows/**"]
+  # push: (pausado junto al cron)
+  #   paths: ["cola/**", "*.py", "config.json", ".github/workflows/**"]
 concurrency: { group: estrellados, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:

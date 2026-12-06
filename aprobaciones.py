@@ -5,8 +5,8 @@
    «¿Apruebas «título»? Sale a las HH:MM» con ✅ Aprobar / ✏️ Cambiar.
 3. ✏️ → el bot pide qué cambiar; el siguiente texto queda como nota (estado «cambiar», no sale).
 4. Si no responde, 45 min antes le recuerda que saldrá sola (regla de ausencia del 24/11).
-Estado en estado/aprobaciones.json: {"offset", "esperando", "piezas": {id: {estado, nota, t, msg}}}."""
-import glob, json, os, datetime as dt
+Estado en estado/aprobaciones.json: {"offset", "esperando", "piezas": {id: {estado, nota, t, msg}}, "clips": [{file_id, autor, pie, mb, t, usado}]}."""
+import glob, json, os, re, datetime as dt
 from comun import RAIZ, CFG, TZ, tg, telegram, leer, guardar, ahora
 
 E = leer("aprobaciones.json", {"offset": 0, "esperando": "", "piezas": {}})
@@ -49,6 +49,17 @@ def leer_respuestas(C):
                 telegram(f"✏️ Escribe en un mensaje qué cambiarías de «{f['titulo']}». Lo verá Claude.")
             continue
         msg = u.get("message")
+        # Buzón de clips (06/12/26): Alberto reenvía el vídeo cedido con el pie «@autor». Producción lo baja con getFile.
+        doc = (msg or {}).get("document") or {}
+        vid = (msg or {}).get("video") or (doc if str(doc.get("mime_type", "")).startswith("video/") else None)
+        if msg and vid and str(msg.get("chat", {}).get("id")) == CHAT:
+            pie = (msg.get("caption") or "").strip()
+            autor = (re.findall(r"@[\w.]+", pie) or [""])[0]
+            E.setdefault("clips", []).append({"file_id": vid["file_id"], "autor": autor, "pie": pie[:300], "mb": round(vid.get("file_size", 0) / 1e6, 1), "t": ahora().isoformat(timespec="minutes"), "usado": ""})
+            if not autor: telegram("📹 Clip recibido, pero sin «@autor» en el pie. Reenvíalo con el @ de quien te lo cedió.")
+            elif vid.get("file_size", 0) > 20e6: telegram(f"📹 Clip de {autor} recibido, pero pesa más de 20 MB y el bot no puede bajarlo. Mándalo recortado.")
+            else: telegram(f"📹 Clip de {autor} guardado. Entra en el próximo reel que encaje, con crédito y Colab.")
+            continue
         if msg and str(msg.get("chat", {}).get("id")) == CHAT and msg.get("text") and E.get("esperando"):
             pid = E["esperando"]; E["esperando"] = ""
             P.setdefault(pid, {}).update(nota=msg["text"][:1000])

@@ -1,12 +1,11 @@
 # Publicador, aprobaciones por Telegram y vigía de @estrellados.news. Sin IA: corre en GitHub, gratis, aunque nadie esté conectado.
 name: estrellados
 on:
-  # PAUSADO el 02/12/26: Meta ha restringido el portfolio empresarial mientras revisa (automatización). Reactivar quitando el # de las dos líneas siguientes.
-  # schedule:
-  #   - cron: "*/10 * * * *"
+  # v2 ACTIVO desde el 06/12/26 (publicación gratuita con un OK semanal; Producción encola las piezas ya aprobadas).
+  # Cada vuelta solo habla con Telegram; a Meta se la llama SOLO al publicar (10:30 y 19:00) y 2 lecturas del vigía al día.
+  schedule:
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch: {}
-  # push: (pausado junto al cron)
-  #   paths: ["cola/**", "*.py", "config.json", ".github/workflows/**"]
 concurrency: { group: estrellados, cancel-in-progress: false }
 permissions: { contents: write }
 jobs:
@@ -21,12 +20,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: Prueba sin publicar (al subir código o a mano)
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && !contains(join(github.event.commits.*.message, ' '), '[cola]') && !contains(join(github.event.commits.*.message, ' '), '[revocar]'))
+      - name: Prueba sin publicar (solo a mano, una vez tras cambiar la clave)
+        if: github.event_name == 'workflow_dispatch'
         run: python3 diag.py
-      - name: Anular la clave actual (solo con [revocar])
-        if: github.event_name == 'push' && contains(join(github.event.commits.*.message, ' '), '[revocar]')
-        run: python3 revocar.py
       - run: python3 aprobaciones.py
         if: always()
       - run: python3 publicar.py

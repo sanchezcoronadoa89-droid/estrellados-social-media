@@ -6,7 +6,7 @@ Qué hace: cada 10 minutos, GitHub (gratis) mira la cola. Si una pieza aprobada 
 
 **1. Clave de Instagram (5 min)**
 1. Entra en developers.facebook.com con tu Facebook → «Mis apps» → «Crear app» → nombre «Estrellados Publicador» → caso de uso **«Administrar mensajes y contenido en Instagram»** → Crear.
-2. En la app: «Casos de uso» → Instagram → **«Configuración de la API con inicio de sesión de Instagram»** → apartado «Generar identificadores de acceso» → **«Añadir cuenta»** → entra con @estrellados.news y acepta todos los permisos.
+2. En la app: «Casos de uso» → Instagram → **«Configuración de la API con inicio de sesión de Instagram»** → apartado «Generar identificadores de acceso» → **«Añadir cuenta»** → entra con @estrellados.news y acepta SOLO instagram_business_basic e instagram_business_content_publish (v2, 03/12/26: nada de ads_*, mensajes ni Marketing API; una sola autorización, sin repetir intentos).
    - Si te pide que la cuenta tenga un rol: «Roles de la app» → «Añadir personas» → «Evaluador de Instagram» → estrellados.news. Después, en Instagram: Configuración → Apps y sitios web → Invitaciones de evaluador → Aceptar. Vuelve al paso 2.
 3. Pulsa **«Generar identificador»** junto a la cuenta y cópialo (empieza por `IGAA…`, dura 60 días). No lo pegues en el chat.
 

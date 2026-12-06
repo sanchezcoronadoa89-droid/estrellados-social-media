@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Vigía de @estrellados.news. Sin IA. Avisa por Telegram SOLO de lo importante:
-cita sin publicar, cola vacía antes de una cita, caída fuerte de seguidores, pico de comentarios o de DM,
+cita sin publicar, cola vacía antes de una cita, caída fuerte de seguidores, pico de comentarios,
 clave de Instagram caducada o a punto de caducar. Cada aviso tiene enfriamiento para no repetir."""
 import glob, json, os, datetime as dt
 from comun import RAIZ, CFG, TZ, api, telegram, leer, guardar, ahora, ErrorIG
@@ -22,8 +22,18 @@ def cola_tiene(t):
         if abs(h - t) <= dt.timedelta(minutes=45): return True
     return False
 
+def toca_leer(n):
+    """v2 (03/12/26): a Meta solo se le pregunta 2 veces al día (config «vigia_horas»), no en cada vuelta."""
+    for hhmm in CFG.get("vigia_horas", []):
+        h, mi = map(int, hhmm.split(":")); t = n.replace(hour=h, minute=mi, second=0, microsecond=0)
+        if t <= n < t + dt.timedelta(minutes=30) and E.get("ultima_lectura") != f"{t:%Y%m%d%H%M}":
+            E["ultima_lectura"] = f"{t:%Y%m%d%H%M}"; return True
+    return False
+
 def main():
     n = ahora()
+    if not toca_leer(n):
+        return
     try:
         yo = api("me", fields="username,followers_count,media_count")
         medios = api("me/media", fields="id,timestamp,comments_count,caption", limit="15").get("data", [])
@@ -50,16 +60,6 @@ def main():
             top = max(sub, key=sub.get); cap = next((m.get("caption", "") for m in medios if m["id"] == top), "")[:60]
             avisar("coment", f"💬 Estrellados: pico de comentarios, +{total} en el último rato. Sobre todo en «{cap}…». Conviene responder.", 2)
     E["comentarios"] = ahora_c
-    # 3. Pico de mensajes directos (si la clave tiene permiso de mensajes)
-    try:
-        conv = api("me/conversations", platform="instagram", fields="updated_time", limit="25").get("data", [])
-        visto = E.get("dm_visto") or n.isoformat()
-        nuevos = [c for c in conv if ts(c["updated_time"].replace("Z", "+0000")) > dt.datetime.fromisoformat(visto)]
-        if len(nuevos) >= U["pico_dm"]:
-            avisar("dm", f"📨 Estrellados: {len(nuevos)} conversaciones nuevas por DM. Echa un ojo cuando puedas.", 3)
-        E["dm_visto"] = n.isoformat(timespec="seconds")
-    except ErrorIG:
-        pass
     # 4. Citas del día: cola vacía antes de la hora y pieza que no ha salido
     hechos = [ts(m["timestamp"]) for m in medios]
     for hhmm in CFG["franjas"]:

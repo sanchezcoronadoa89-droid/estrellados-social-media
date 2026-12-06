@@ -1,8 +1,8 @@
 {
   "zona": "Europe/Madrid",
   "franjas": [
-    "13:30",
-    "21:00"
+    "10:30",
+    "19:00"
   ],
   "token_desde": "",
   "avisar_renovar_dias": 50,
@@ -16,5 +16,9 @@
     "minutos_recordar_ok": 45
   },
   "ig_user_id": "17841411946415467",
+  "vigia_horas": [
+    "11:15",
+    "19:45"
+  ],
   "ausencia_sale_sola": true
 }

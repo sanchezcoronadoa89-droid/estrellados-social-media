@@ -1,10 +1,10 @@
 # Publicador, aprobaciones por Telegram y vigía de @estrellados.news. Sin IA: corre en GitHub, gratis, aunque nadie esté conectado.
 name: estrellados
 on:
-  # v2 ACTIVO desde el 06/12/26 (publicación gratuita con un OK semanal; Producción encola las piezas ya aprobadas).
+  # v2 EN ESPERA desde el 06/12/26 15:25: Meta no dejó generar la clave («Could not connect»). Reactivar quitando el # de las dos líneas de schedule cuando IG_TOKEN funcione.
   # Cada vuelta solo habla con Telegram; a Meta se la llama SOLO al publicar (10:30 y 19:00) y 2 lecturas del vigía al día.
-  schedule:
-    - cron: "7,22,37,52 * * * *"
+  # schedule:
+  #   - cron: "7,22,37,52 * * * *"
   workflow_dispatch: {}
 concurrency: { group: estrellados, cancel-in-progress: false }
 permissions: { contents: write }
